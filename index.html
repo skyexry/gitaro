@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gitaro</title>
 <style>
-@page{size:A4 landscape;margin:9mm 10mm}
 :root{color-scheme:light;--ink:#111;--mute:#666;--hair:#dcdcdc;--key:#111;--card:#f3f3f3;--hov:#e7e7e7;--mark:var(--key);--bleed:-5px 0 var(--key),5px 0 var(--key);--serif:Baskerville,"Songti SC","Noto Serif CJK SC",SimSun,serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:calc(var(--bar,0px) + 12px)}
-body{background:#fff;color:var(--ink);font:15px/1.6 "Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;color:var(--ink);font:15px/1.6 "Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 :is(button,a,[tabindex]):focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:3px}
@@ -133,7 +132,7 @@ dialog::backdrop{background:#ffffffb8}
 .inf{display:grid;gap:10px;justify-items:start;font-size:15px;line-height:1.6}.inf h2{font-size:24px;margin:0}.inf h3{font:600 15px var(--serif);margin-top:8px}.inf .pri{font-size:15px}.inf svg:not(.ac){width:10px;height:10px;margin-right:6px;fill:currentColor}.tn3{display:flex;flex-wrap:wrap;gap:6px 16px}.tn3 span{display:flex;gap:6px;align-items:center}.ks{display:flex;flex-wrap:wrap;gap:4px 18px}.ks button{font-size:15px;border-bottom:1px solid #aaa;padding:2px 0}.ks b{font-family:var(--serif)}.dg .inf{margin-top:26px}
 .bk [data-x]{cursor:pointer}.bk [data-x]:hover{background:#cfcfcf}.bk .sel{background:var(--mute)!important}.bk .bad{background:#fff!important;color:#a02c1c!important;box-shadow:inset 0 0 0 1.5px #a02c1c}.bk .btn{margin-left:8px;font-size:13px}
 .fr{float:right;font:11.5px/22px "Helvetica Neue",Arial,sans-serif;color:var(--mute)}
-@media screen{body:not([data-view=chord1]) #p1 .cl,[data-view=chord1] #p1 :is(.ql,.qr,.flt),#p2 :is(.ql,.qr,.flt),#p3 .old{display:none!important}}
+@media screen{body:not([data-view=chord1]) #p1 .cl,[data-view=chord1] #p1 :is(.ql,.qr,.flt),#p2 :is(.ql,.qr,.flt){display:none!important}}
 /* 每日练习 */
 #tmr:not([hidden]){display:flex;align-items:center;gap:14px;margin:4px 28px 6px;padding:5px 14px;background:var(--mark);font-size:15px;width:max-content;max-width:calc(100% - 56px)}#tmr span{font:600 17px var(--serif);min-width:44px}
 .day{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:26px 88px}.day li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center}.day b{font:600 20px var(--serif)}.day small{color:var(--mute);margin-left:10px;font-size:13px}.day p{font-size:15px;color:var(--mute);line-height:1.6;margin:2px 0 0}.ck{width:44px;height:44px;background:var(--card);border-radius:2px;font:600 17px/44px var(--serif);text-align:center}.day .nx .ck{background:var(--key)}.day .ok .ck{background:#97dab5}.day .ok b{color:var(--mute)}
@@ -286,9 +285,7 @@ h1{font-size:24px}.nh h2{font-size:28px}
 .rl{gap:14px 64px;margin-top:10px}.rr{grid-template-columns:22px 210px minmax(0,1fr)}#p10{gap:10px}}
 
 @media screen and (min-width:1180px) and (max-width:1420px){.top{gap:6px 20px}.tools{gap:2px 13px;font-size:13px}.brand{font-size:17px}:is(#p1,#p2) .s em{display:none}}
-@media print{.r .fr{display:none}.fr{font-size:10.5px}.top,#tmr,#keys,#neck,.free,.go,.bpm,.flt,.seg,.cats,.cl,.mk,dialog{display:none!important}.wrap{padding:0!important}main{container:none}
-.page:not(.free){display:flex;width:277mm;height:191mm;padding:0;gap:0;justify-content:space-between;overflow:hidden}#p1,#p3,#p7{break-after:page}:is(#p1,#p2){display:block!important;height:auto!important;overflow:visible!important;padding-bottom:0!important}:is(#p1,#p2) header{margin-bottom:12px}:is(#p1,#p2){display:flex!important;flex-direction:column;justify-content:flex-start!important;gap:14px!important}.ql,.qr{display:contents}.sa .n small,.sa .n .zh,.sa .n span{font-size:11px;letter-spacing:-.4px}.sa .n{font-size:15px!important;letter-spacing:-.2px}.sm{order:1}.sx{order:2}.ss{order:3}.sa{order:4}.si{order:5}:is(.sm,.sx,.ss,.sa,.si){break-inside:avoid}#p3,#p7{justify-content:flex-start!important;gap:9mm!important}#p3 .g3{gap:15px 32px}.pgs{columns:3;column-gap:32px}.pgs>div+div{margin-top:14px}.pr{grid-template-columns:minmax(0,1fr);margin-bottom:9px}.pr .pg,.pr .note{grid-column:1}.pr .n{font-size:15px}.pr .note{font-size:11px;line-height:1.45}.pg{gap:0 12px}
-.on .n,.pg .now .n{background:none;box-shadow:none}.g4{gap:8px 24px}.g2{gap:4px 36px}.n{font-size:16px;line-height:1.3}.g3{gap:5px 32px}h2{margin-bottom:5px}.key{flex-wrap:nowrap;gap:0 11px;font-size:11.5px}header{flex-wrap:nowrap}header .note{font-size:11px!important;white-space:nowrap}.gap{height:3px}.note{font-size:12px}}
+
 
 /* 两层导航 */
 @media screen{#nav{gap:0 34px!important;overflow:visible}#nav button{font:600 17px/1.3 var(--serif);padding:5px 0}#nav [aria-current]{box-shadow:inset 0 -3px var(--key)}
@@ -298,7 +295,7 @@ h1{font-size:24px}.nh h2{font-size:28px}
 @media screen and (min-width:1301px){#sub{width:300px;flex-wrap:nowrap}.sb{gap:0 40px}}
 @media screen and (max-width:1300px){.sb{display:block}#sub{padding-bottom:4px}}
 @media screen and (max-width:520px){.sb{padding:4px 16px 0}#nav{gap:0 24px!important}#sub{gap:0 20px}}
-@media print{.sb{display:none!important}}
+
 .pgs.end{columns:1}.pgs.end>div:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 64px}.pgs.end h2{grid-column:1/-1}
 @media screen and (max-width:900px){.pgs.end>div:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 /* 学习路线 */
@@ -375,7 +372,7 @@ body:not([data-view=drill]) .les{grid-template-columns:220px minmax(0,1fr)!impor
 }
 @media screen and (max-width:1179px){.nvl{display:none}#nav{flex-wrap:wrap}}
 @media screen and (max-width:760px){.jmp{margin-left:0}.les,body:not([data-view=drill]) .les,[data-view=drill] .les{grid-template-columns:minmax(0,1fr)!important}header .cats{margin-left:0;flex-basis:100%}}
-@media print{.jmp,.lead{display:none!important}.kn{font:400 15px var(--serif);margin-left:8px}#p1 .flt{display:none}}
+
 body.nozh .lead{display:none}
 
 @media screen{
@@ -388,7 +385,7 @@ header .jmp{order:1}header .lead{order:2}header :is(.seg:not(#sct),.bpm,.key,.fl
 @media screen and (min-width:1180px){.pgs:not(.end){columns:3;column-gap:64px}.pgs .pr{margin-bottom:16px}.pgs .pr .note{font-size:13px;line-height:1.5}.pgs>div+div{margin-top:30px}}
 @media screen{.wrap{gap:20px;padding-bottom:22px}:is([data-view=basics],[data-view=staff],[data-view=gtab],[data-view=intervals],[data-view=bar],[data-view=barp],[data-view=quiz],[data-view=ear],[data-view=blank],[data-view=tab],[data-view=scales],[data-view=scalep],[data-view=logic],[data-view=nfind]) #neck{margin-bottom:-16px}}
 @media screen and (min-width:1180px){#p4 header{grid-area:1/1/2/3}}
-@media print{.on{width:auto!important}.on .n{width:auto!important}}
+
 
 /* 常见疑问 */
 @media screen{[data-view=why] #keys{display:none}
@@ -445,12 +442,12 @@ header .jmp~.jmp{margin-left:0}
 @media screen and (max-width:1000px){.slg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slg>section:first-child{grid-column:1/-1}}@media screen and (max-width:620px){.slg{grid-template-columns:minmax(0,1fr)}.slw{grid-template-columns:repeat(13,minmax(0,1fr))}.slw>b{grid-column:1/-1}}
 
 .vch{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px 10px;width:100%;max-width:620px}.vch .chc>svg{width:100%;height:auto;max-width:112px;margin:0}.vch .chc>b{font-size:15px;border-bottom:2px solid var(--k);line-height:1.35}.inf h3 small{font:14px "Helvetica Neue",Arial,sans-serif;color:var(--mute);margin-left:12px}
-@media print{.vch,.vcn{display:none}}
+
 #p3 :is(.vch,.vcn){display:none}#p1 .inf{grid-template-columns:minmax(0,1fr)}
 .bag{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px 52px;align-items:start}.bat{width:100%;border-collapse:collapse;font-size:15px}.bat :is(th,td){padding:2px 2px;text-align:center;font-weight:400}.bat th{text-align:left;white-space:nowrap;padding-right:16px}.bat tbody th[rowspan]{font:600 16px/1.5 var(--serif);vertical-align:top;padding-top:7px}.bat thead :is(th,td){color:var(--mute);font-size:13px;padding-bottom:6px}.bat button{width:100%;padding:6px 2px;border-radius:2px;color:#666;white-space:nowrap}.bat .wt{color:#111;font-weight:700}.bat button:hover{text-decoration:none;background:var(--card)}.bat [aria-pressed=true],.bat [aria-pressed=true]:hover{background:#111;color:#fff}.bat .b5r>*{padding-top:18px}.bat .b5r th[rowspan]{padding-top:23px}.bas{text-align:center}.bas h2{font:600 26px var(--serif);margin:0 0 6px}.bas>svg{width:100%;max-width:160px}.bas p{font-size:14px;color:var(--mute)}
 @media screen and (max-width:900px){.bag{grid-template-columns:minmax(0,1fr)}.bat{display:block;overflow-x:auto}.bas{max-width:180px}}
 .mor>p{margin:4px 0 14px;font-size:15px}:is(.mor,.dg)>h2 small,.dg h2 small.zh{font:14px "Helvetica Neue",Arial,sans-serif;color:var(--mute);margin-left:12px}.mrw{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:3px 0}.mrw>div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline}.mrw>div>.mch{font-weight:700;justify-self:start}.mrw span{display:flex;flex-wrap:wrap;gap:2px 6px}.mch{font:15px var(--serif);padding:4px 8px;border-radius:2px;color:#111;white-space:nowrap}.mch:hover{background:var(--card);text-decoration:none}.mch.on,.mch.on:hover{background:#111;color:#fff}.mou{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:8px 0 22px}.mou>div{display:flex;gap:10px;align-items:baseline}.mou .mch{font-weight:700;min-width:56px;text-align:left}.mou .k{font-size:14px;color:var(--mute)}
-@media print{.mor{display:none}}
+
 
 #p23 .cha h2 small{display:block;font:14px var(--serif);color:var(--mute)}
 @media screen and (max-width:620px){#p23 .cha h2 small{display:inline;margin-left:10px}}
@@ -467,7 +464,7 @@ header .jmp~.jmp{margin-left:0}
 @media screen and (max-width:1179px){header .cats{flex:0 1 auto}}
 @media screen and (max-width:899px){#p1 .ll{max-height:none}#p1 .ll .how,#p1 .how{display:none}}
 @media screen and (max-width:760px){.lead{flex-basis:100%}.foc{position:static;flex-basis:100%}.foc dl{position:static;width:auto;box-shadow:none;padding:6px 0 0}header .foc~*{margin-left:0!important}}
-@media print{.foc,.pbk{display:none!important}}
+
 [data-view=ear] .page button small{color:#444}#p5 .itb .kq small{color:inherit}
 
 @media screen{
@@ -522,7 +519,7 @@ body:is([data-view=basics],[data-view=staff],[data-view=gtab]) .lb{grid-area:3/2
 @media screen and (max-width:900px){.sow{grid-template-columns:repeat(13,minmax(0,1fr));margin-bottom:12px}.sow>b,.sow>small{grid-column:1/-1}.sow>b{justify-self:start;padding:0 8px}.sow>small{padding-left:8px}.soh{grid-template-columns:repeat(13,minmax(0,1fr))}.soh span{display:none}.ivb{margin-left:0}}
 
 /* 和弦进行：高低走线 */
-@media screen{.ponly{display:none}}@media print{.pgc{display:none!important}}
+.ponly{display:none}
 .pgc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pgk{background:var(--card);border-radius:2px;padding:12px 16px 14px;cursor:pointer}.pgk:hover{background:var(--hov)}
 .pgh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.pgh b.n{font:600 17px/1.4 var(--serif);white-space:nowrap}.pgh .note{font-size:13px;color:var(--mute);margin:0 0 0 4px}
 .pgw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px}.pgx{display:grid;grid-template-rows:repeat(3,34px);align-items:center;font-size:12px;color:var(--mute)}
@@ -554,7 +551,7 @@ body:is([data-view=basics],[data-view=staff],[data-view=gtab]) .lb{grid-area:3/2
 </style>
 </head>
 <body>
-<div class="top"><span class="brand">Gitaro</span><nav id="nav" aria-label="页面"></nav><div class="tools"><span class="seg" id="modes" role="group" aria-label="标记方式"></span><button class="tg" id="zh">中文</button><button class="tg" id="snd">声音</button><span class="mw"><button class="tg" id="met" aria-expanded="false" aria-controls="mpop">节拍器</button><span id="mpop" hidden></span></span><button class="tg" id="print">打印</button></div></div>
+<div class="top"><span class="brand">Gitaro</span><nav id="nav" aria-label="页面"></nav><div class="tools"><span class="seg" id="modes" role="group" aria-label="标记方式"></span><button class="tg" id="zh">中文</button><button class="tg" id="snd">声音</button><span class="mw"><button class="tg" id="met" aria-expanded="false" aria-controls="mpop">节拍器</button><span id="mpop" hidden></span></span></div></div>
 <div id="tmr" role="status" hidden></div>
 <div class="sb"><nav id="sub"></nav><div id="keys" role="group" aria-label="选择调"></div></div>
 <div class="wrap"><section id="neck" aria-label="吉他指板"></section><main><section class="page free" id="p4"></section><section class="page" id="p1" hidden></section><section class="page" id="p3" hidden></section><section class="page" id="p7" hidden></section><section class="page free" id="p5" hidden></section><section class="page free" id="p6" hidden></section><section class="page free" id="p12" hidden></section><section class="page free" id="p13" hidden></section><section class="page free" id="p15" hidden></section><section class="page free" id="p17" hidden></section><section class="page free" id="p18" hidden></section><section class="page free" id="p19" hidden></section><section class="page free" id="p20" hidden></section><section class="page free" id="p21" hidden></section><section class="page free" id="p22" hidden></section><section class="page free" id="p23" hidden></section><section class="page free" id="p16" hidden></section><section class="page free" id="p14" hidden></section><section class="page free" id="p8" hidden></section><section class="page free" id="p9" hidden></section><section class="page free" id="p10" hidden></section><section class="page free" id="p11" hidden></section><section class="page free" id="p24" hidden></section><section class="page quiz" id="p2" hidden></section></main></div>
@@ -700,9 +697,7 @@ function progPage(){let i=0;
 const src=c=>[c,D[c].z,D[c].d.join(' ')].join('|');
 function degrees(){
  const K=KEYS[key][0];
- return `<header>${hd('degrees',K+' 调')}${dtab(0)}${ld('degrees')}</header>${degList()}
-<div class="old"><h2>音阶<small>1 到 7 级的间隔：全 全 半 全 全 全 半（全 = 2 品，半 = 1 品）</small></h2><div class="scale">${LPC.reduce((a,p,i)=>(a[p]=i,a),Array(12).fill(-1)).map(i=>`<b>${i<0?'':RO[i]}</b>`).join('')}${LPC.reduce((a,p,i)=>(a[p]=i,a),Array(12).fill(-1)).map(i=>i<0?'<i></i>':`<i class="${['rt','x','b','x','e5','x','x'][i]}">${at(0,()=>lab(String(i+1)))}</i>`).join('')}${Array.from({length:12},(_,i)=>`<small>${i}</small>`).join('')}</div></div>
-<div class="old"><h2>7 个和弦</h2><div class="g3"><div class="h hh">级数</div><div class="h">三和弦</div><div class="h">七和弦</div>${RO.map((n,g)=>at(g,()=>`<div class="no">${n}</div>${cell(src(TRI[g]),12)}<div class="sv">${cell(src(SEV[g]),12)}</div>`)).join('')}</div></div>`}
+ return `<header>${hd('degrees',K+' 调')}${dtab(0)}${ld('degrees')}</header>${degList()}`}
 function render(){
  $('p1').innerHTML=at(0,()=>page(false));$('p2').innerHTML=at(0,()=>page(true));$('p3').innerHTML=degrees();$('p7').innerHTML=progPage();
  document.querySelector('main').className='m'+mode;
@@ -2372,7 +2367,6 @@ $('fdlg').onclick=e=>{const b=e.target.closest('button'),all=GROUPS.flatMap(g=>g
 $('zh').onclick=()=>{setZh(!zh);updateInterval();refresh(true)};
 const drawSound=()=>{$('snd').setAttribute('aria-pressed',sound)};
 $('snd').onclick=()=>{sound=!sound;store.set('sound',sound);if(!sound)hush();drawSound()};
-$('print').onclick=()=>print();
 $('neck').addEventListener('click',e=>{
  const b=e.target.closest('button,.cb'),svg=e.target.closest('svg.fb');
  if(b?.dataset.f){stopProg();form=+b.dataset.f;neck();if(sound)strum();$('neck').querySelector(`.tabs [data-f="${form}"]`).focus()}
@@ -2393,7 +2387,6 @@ M0.addEventListener('keydown',e=>{const c=e.target.closest('.pick');if(c&&(e.key
 const flip=s=>{if(!s)return;const o=s.classList.toggle('open');pick(o?s.parentNode.dataset.c:null);if(o&&sound)strum()};
 $('p2').addEventListener('click',e=>flip(e.target.closest('.s[role]')));
 $('p2').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.s[role]')){e.preventDefault();flip(e.target)}});
-addEventListener('beforeprint',reset);
 new ResizeObserver(()=>document.documentElement.style.setProperty('--bar',$('neck').offsetHeight+'px')).observe($('neck'));
 key=Math.min(11,Math.max(0,+store.get('key',0)||0));
 setZh(zh);new ResizeObserver(()=>{const w=$('neck').clientWidth;if(w!==neck.w){neck.w=w;neck()}}).observe($('neck'));
