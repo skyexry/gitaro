@@ -574,6 +574,17 @@ u{text-decoration:none}
 .disc{max-width:none!important;width:min(100%,380px)!important;margin:0 auto}#p4 .side{gap:26px}#p4 .shp p{margin:10px 0 0}
 @media screen and (min-width:1180px){#p4 .side{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:26px 48px;padding-top:0}#p4 .disc{grid-area:1/2/3/3;width:clamp(310px,calc(100vh - 462px),390px)!important;margin:0}}
 .tabs button{color:#111}.tabs .no:not([aria-pressed=true]){opacity:.8}
+
+.clf{height:30px;width:auto;vertical-align:-9px}
+/* 五度圈：调号 */
+#p4 #cft{grid-column:1;justify-self:start;margin:0}#p4 #kinfo{grid-column:1/-1}#p4 .kt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;margin-bottom:14px}#p4 .kt h2{margin:0 0 4px}#p4 .kt p{margin:0;line-height:1.6}#p4 .kt .sig{margin:0}#p4 .krl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}#p4 .krl .btn{flex:none}#p4 .krl .btn svg{display:inline-block;width:9px;height:9px}
+.cof svg.rel{flex:none;width:290px;max-width:100%;overflow:visible}
+.sgr{display:grid;grid-template-columns:92px repeat(7,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}.sgr p{font-size:13px!important;line-height:1.6!important;color:var(--mute);margin:0}
+.sgr button{display:grid;gap:4px;padding:5px 6px 6px;background:var(--card);border-radius:2px;color:var(--ink);min-width:0}.sgr button:hover{background:var(--hov)}.sgr span{display:flex;justify-content:space-between;align-items:baseline;padding:0 3px}.sgr b{font:600 17px/1.3 var(--serif)}.sgr small{font-size:13px;color:var(--mute)}.sgr svg:not(.ac){height:52px!important;background:#fff;border-top:4px solid var(--k);border-radius:1px}
+.sgr [aria-pressed=true],.sgr [aria-pressed=true]:hover{background:#111;color:#fff}.sgr [aria-pressed=true] small{color:#fff}
+#p4 .side:has(#kinfo:not([hidden])){row-gap:8px!important}
+@media screen and (min-width:1180px){#p4 .side{margin-top:-34px;position:relative}#p4 .kt{margin-bottom:10px}}
+@media screen and (max-width:760px){#p4 .kt{grid-template-columns:minmax(0,1fr)}.sgr{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.sgr p{grid-column:1/-1}.sgr p br{display:none}}
 </style>
 </head>
 <body>
@@ -924,12 +935,24 @@ function circlePage(){
 <path d="M${pol(308,-45)}A308 308 0 0 1 ${pol(308,45)}L${pol(140,45)}A140 140 0 0 0 ${pol(140,15)}L${pol(90,15)}A90 90 0 0 0 ${pol(90,-15)}L${pol(140,-15)}A140 140 0 0 0 ${pol(140,-45)}Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round" pointer-events="none"/><g id="hub"></g></svg>
 <div class="turn"><button class="btn" data-turn="-1">← 上四度</button><button class="btn" data-turn="1">上五度 →</button></div>
 <div class="fn"><span><b>I vi iii</b><span class="zh"> 稳定，像在家</span></span><span><b>IV ii</b><span class="zh"> 离开家</span></span><span><b>V vii°</b><span class="zh"> 紧张，想回家</span></span></div></div>
-<div class="side"><div id="kinfo"></div><div class="shp"><h2>和弦的形状<small>换调时，形状只转不变</small></h2><div class="chips" id="types"></div><p class="zh">圆上走一格是一个半音，边上的数字是相邻两个音隔几个半音。</p></div><svg class="disc" id="disc" viewBox="12 12 616 616" role="img"></svg></div></div>`;
+<div class="side"><div class="seg" id="cft" role="group" aria-label="看哪一块">${['调号','和弦的形状'].map((x,i)=>`<button data-ct="${i}">${x}</button>`).join('')}</div><div id="kinfo"></div><div class="shp"><p class="zh">换调时，形状只转不变。</p><div class="chips" id="types"></div><p class="zh">圆上走一格是一个半音，边上的数字是相邻两个音隔几个半音。</p></div><svg class="disc" id="disc" viewBox="12 12 616 616" role="img"></svg></div></div>`;
  $('wheel').addEventListener('click',e=>wheelHit(e.target.closest('.wc')));
  $('wheel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wheelHit(e.target.closest('.wc'))}});
  $('p4').querySelector('.turn').onclick=e=>{const t=e.target.dataset.turn;if(t)setKey((key+7*(+t)+12)%12)};
+ $('cft').onclick=e=>{const t=e.target.dataset.ct;if(t){cft=+t;store.set('cft',cft);stopRun();cftShow()}};cftShow();
+ $('kinfo').onclick=e=>{const b=e.target.closest('[data-sk],[data-run]');if(!b)return;if(b.dataset.sk){const s=`[data-sk="${b.dataset.sk}"][data-a="${b.dataset.a}"]`;setKey(+b.dataset.sk);$('kinfo').querySelector(s).focus({preventScroll:true});return}
+  const mi=b.dataset.run==='kmi',r=48+(KEYS[key][1]+(mi?9:0))%12,l=mi?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12];startRun(b.dataset.run,i=>{if(i>7)return null;const L=30/bpm;sing([[r+l[i],0,i===7?1:L*1.05]],.42,due);return i===7?1:L})};
  $('types').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.c,0)};
 }
+// 调号：往右每格多一个升号，往左每格多一个降号
+let cft=store.get('cft',0);
+const cftShow=()=>{[...$('cft').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cft));$('kinfo').hidden=cft!==0;$('p4').querySelector('.shp').hidden=cft!==1;$('disc').style.display=cft===1?'':'none'};
+const sgS=(a,n)=>`<svg viewBox="0 0 114 84" aria-hidden="true">${[0,1,2,3,4].map(i=>`<path d="M4 ${18+i*11}H110" stroke="#777"/>`).join('')}${CLEF(20,51)}${(a==='♯'?SHARPS:[...SHARPS].reverse()).slice(0,n).map((x,i)=>accN(45+i*10,62-(a==='♯'?SHY:FLY)[x]*5.5,a)).join('')}</svg>`;
+const sgRow=(a,l)=>`<div class="sgr"><p>${a==='♯'?'往右走':'往左走'}，<br>每格多一个 ${ac(a)}</p>${l.map((k,n)=>`<button data-sk="${k}" data-a="${a==='♯'?1:0}" aria-pressed="${k===key}" style="--k:${KC[fifth(k)]}" aria-label="${a==='♭'&&k===6?'G♭':KEYS[k][0]} 大调，${n?`${n} 个${a==='♯'?'升':'降'}号`:'没有升降号'}"><span><b>${ac(a==='♭'&&k===6?'G♭':KEYS[k][0])}</b><small>${n?n+' '+ac(a):'0'}</small></span>${sgS(a,n)}</button>`).join('')}</div>`;
+// 关系小调在同一根弦上：从大调的主音往低数 3 品
+function relS(){const f=(KEYS[key][1]+8)%12,r=f<3?f+12:f,m=r-3,X=n=>34+(n-m+.5)*62,nt=(n,g)=>(g==='1'?note(X(n),34,kind(g),'',13):`<circle cx="${X(n)}" cy="34" r="12.4" fill="#fff" stroke="#111" stroke-width="1.2"/>`)+label(at(0,()=>noteName(g)),X(n),34,'#111',12);let s='';
+ for(let i=0;i<=4;i++)s+=`<path d="M${34+i*62} 22V46" stroke="#bbb"/><text x="${X(m+i)}" y="64" text-anchor="middle" font-size="13" fill="#666">${i>3?'':m+i?m+i+' 品':'空弦'}</text>`;
+ return `<svg class="rel" viewBox="0 0 300 68" role="img" aria-label="6 弦 ${r} 品往低 3 品，是 ${m} 品"><text x="0" y="39" font-size="13" fill="#666">6 弦</text><path d="M34 34H282" stroke="#111" stroke-width="1.6"/>${s}<path d="M${X(r)} 17Q${(X(r)+X(m))/2} -8 ${X(m)+4} 15" fill="none" stroke="#111" stroke-width="1.4"/><path d="M${X(m)+1} 18l1.5-9 6.5 5.5z"/>${nt(r,'1')}${nt(m,'6')}</svg>`}
 function wheelHit(c){if(!c)return;const o=(+c.dataset.i-fifth(key)+12)%12,g=SLOT[c.dataset.r][o];
  if(g===undefined)setKey(+c.dataset.i*7%12);else choose(TRI[g],g)}
 function wheelLabels(){const fi=fifth(key);
@@ -945,8 +968,10 @@ function updateCircle(){
  $('wheel').style.transform=`rotate(${rot}deg)`;wheelLabels();
  const [n,a,list]=sig(key),K=KEYS[key][0],ord=a==='♭'?[...SHARPS].reverse():SHARPS;
  $('hub').innerHTML=label(K,320,306,'#111',54,1)+`<text x="320" y="352" text-anchor="middle" font-size="17" fill="#666">大调</text>`;
- const tip=!n?'C 调七个音都没有升降号，是五度圈的起点。':a==='♯'?`最后一个升号是 ${list.at(-1)}♯，再高半音就是调名 ${K}。`:n===1?'只有一个降号的是 F 调，这个要单独记。':`倒数第二个降号 ${list.at(-2)}♭ 就是调名。`;
- $('kinfo').innerHTML=ac(`<h2>${K} 大调：${sigText(key)}</h2><p><span class="zh">音阶：</span>${at(0,()=>['1','2','3','4','5','6','7'].map(noteName).join(' '))}</p><p class="note zh">${a==='♭'?'降':'升'}号按这个顺序增加，黑色是这个调用到的：</p><div class="sig" aria-label="${a==='♯'?'升':'降'}号出现的顺序">${ord.map((x,i)=>`<i class="${i<n?'x':''}">${x}${i<n?a:''}</i>`).join('')}</div><p class="zh">${tip}<br>关系小调是 ${at(5,()=>R.n)} 小调，两个调用的音完全一样。</p>`)}
+ const tip=key===6?'写成 6 个降号就是 G♭ 大调：按的地方一样，写法不同。':!n?'C 调七个音都没有升降号，是五度圈的起点。':a==='♯'?`最后一个升号是 ${list.at(-1)}♯，再高半音就是调名 ${K}。`:n===1?'只有一个降号的是 F 调，这个要单独记。':`倒数第二个降号 ${list.at(-2)}♭ 就是调名。`;
+ $('kinfo').innerHTML=`<div class="kt"><div>${ac(`<h2>${K} 大调：${sigText(key)}</h2><p><span class="zh">音阶：</span>${at(0,()=>['1','2','3','4','5','6','7'].map(noteName).join(' '))}</p><div class="sig" aria-label="${a==='♯'?'升':'降'}号出现的顺序">${ord.map((x,i)=>`<i class="${i<n?'x':''}">${x}${i<n?a:''}</i>`).join('')}</div><p class="zh">${tip}</p>`)}</div>
+<div>${ac(`<h2>关系小调：${at(5,()=>R.n)} 小调</h2>`)}<div class="krl">${relS()}<button class="btn" data-run="kma" data-t="听大调"></button><button class="btn" data-run="kmi" data-t="听小调"></button></div><p class="zh">从大调的 1 往低数 3 品。七个音一样，所以调号也一样。</p></div></div>
+${sgRow('♯',[0,7,2,9,4,11,6])+sgRow('♭',[0,5,10,3,8,1,6])}`}
 const TYPES=['C','Cm','Cdim','Caug','Csus2','Csus4','C7','Cmaj7','Cm7','Cdim7'];
 function disc(){
  $('types').innerHTML=TYPES.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cur&&deg===0}">${Z(D[c].z,ac(at(0,()=>nm(c))))}</button>`).join('');
@@ -1468,6 +1493,8 @@ const cellM=(m,t,c='')=>`<i data-m="${m}" role="button" tabindex="0" class="${c}
 const pk=(a,n)=>shuf(a).slice(0,n),four2=(a,l)=>shuf([a,...pk([...new Set(l)].filter(x=>x!==a),3)]);
 /* ---------- 画谱：节奏线、五线谱、六线谱共用 ---------- */
 // 音 {v:基本时值(拍), dot, tr:三连音, r:休止, y:[音级,0=下第一线], acc, tie, sl, art, dyn, vol, at:[[弦,品]], j,bd,vib,fx,pk,st, lb}
+// 高音谱号：自己画，不靠系统字体；(x,y) 是第二线 G 的位置
+const CLEF=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.5C-4.5 4.5-4.5-7 2-8.5C10.5-10 13.5 1 10 6.5C6 12.5-6.5 13-10.5 4.5C-14.5-5.5-5.5-13.5-.5-19C6-26 8-35 4.5-42.5C.5-44.5-4.5-34-3-25L4.2 19C5 27-3 30-6.5 26" stroke-width="2.1"/><path d="M-10.6 4C-13.6-5-5.6-13-.8-18.4M10.6-1.5C11.6 2 11 5 9.6 7M4.9-41C6.8-34 4.8-27.5.8-22" stroke-width="3.4"/><circle cx="-4.6" cy="24" r="2.6" fill="#111" stroke="none"/></g>`;
 const MF='"Apple Symbols","Segoe UI Symbol","Noto Music",serif',TF='"Helvetica Neue","PingFang SC",sans-serif';
 const bt=n=>n.v*(n.dot?1.5:1)*(n.tr?2/3:1),tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-family='${TF}' ${o}>${t}</text>`;
 const headN=(x,y,v)=>v>=4?`<ellipse cx="${x}" cy="${y}" rx="7.6" ry="4.6" fill="none" stroke="#111" stroke-width="2.6"/>`:`<ellipse transform="translate(${x} ${y}) rotate(-24)" ${v>=2?'rx="6" ry="4" fill="none" stroke="#111" stroke-width="2"':'rx="6.8" ry="4.9" fill="#111"'}/>`;
@@ -1490,7 +1517,7 @@ function mus(ns,o={}){
  let s='',e=ns.map(()=>'');
  for(let i=0;i<Ln;i++)s+=`<path d="M6 ${top+i*gp}H${W}" stroke="${tab?'#999':'#777'}"/>`;
  if(tab)s+=[...'TAB'].map((c,i)=>`<text x="18" y="${top+20+i*19}" text-anchor="middle" font-size="17" font-weight="700" font-family='${SERIF}'>${c}</text>`).join('');
- if(st)s+=`<text x="8" y="${bot+5}" font-size="50" font-family='${MF}'>𝄞</text>`;
+ if(st)s+=CLEF(21,bot-gp);
  if(kn)kn[2].forEach((c,i)=>s+=accN(46+i*9,Y((kn[1]==='♯'?SHY:FLY)[c]),kn[1]));
  if(o.ts)s+=[0,1].map(i=>`<text x="${X0-9}" y="${(st||tab?(top+bot)/2:top)+(i?18:-2)}" text-anchor="middle" font-size="24" font-weight="700" font-family='${SERIF}'>${o.ts[i]}</text>`).join('');
  const b0=Ln>1?top:top-16,b1=Ln>1?bot:top+16;if(bl)for(let q=bl;q<B-.01;q+=bl)s+=`<path d="M${X0+q*bw+1} ${b0}V${b1}" stroke="#111" stroke-width="1.2"/>`;
@@ -1605,7 +1632,7 @@ function playForm(p,el){const c=[...el.querySelectorAll('.nn')];startRun('ph'+el
 const STAR=[...Sf([-2,-2,2,2,3,3],1),...Sf([2],2),...Sf([1,1,0,0,-1,-1],1),...Sf([-2],2)];
 const STAFF=[
 {t:'五条线，四个间',use:'看到音符的高低，就知道是哪个字母。',nk:oneNeck,
- b:()=>`<p>位置越高，声音越高。从线到间，从间到线，每走一格换一个字母。</p>${phs(ph('l','五条线','E G B D F，从下往上',Sf([0,2,4,6,8],1).map(n=>({...n,lb:LY(n.y[0])})),{staff:1,each:1,end:0,bw:70}),ph('s','四个间','F A C E，正好是英文 face',Sf([1,3,5,7],1).map(n=>({...n,lb:LY(n.y[0])})),{staff:1,each:1,end:0,bw:70}))}<p>最前面的 𝄞 叫高音谱号，它中间的圈绕着第二条线，那条线就是 G。</p><p class="note">点任何一个音听。吉他谱写得比实际高八度，照着弹就对了。</p>`,
+ b:()=>`<p>位置越高，声音越高。从线到间，从间到线，每走一格换一个字母。</p>${phs(ph('l','五条线','E G B D F，从下往上',Sf([0,2,4,6,8],1).map(n=>({...n,lb:LY(n.y[0])})),{staff:1,each:1,end:0,bw:70}),ph('s','四个间','F A C E，正好是英文 face',Sf([1,3,5,7],1).map(n=>({...n,lb:LY(n.y[0])})),{staff:1,each:1,end:0,bw:70}))}<p>最前面的 <svg class="clf" viewBox="-14 -48 28 80" aria-hidden="true">${CLEF(0,0)}</svg> 叫高音谱号，它中间的圈绕着第二条线，那条线就是 G。</p><p class="note">点任何一个音听。吉他谱写得比实际高八度，照着弹就对了。</p>`,
  q:()=>{const y=rnd([0,1,2,3,4,5,6,7,8]);return {q:'这是哪个音？',fig:mus(Sf([y],1),{staff:1,end:0,bw:60}),a:LY(y),o:four3(LY(y),[...'CDEFGAB']),why:y%2?`间从下往上是 F A C E，这是 ${LY(y)}。`:`线从下往上是 E G B D F，这是 ${LY(y)}。`}}},
 {t:'加线和六根空弦',use:'认出六根空弦的位置，就有了六个路标。',nk:oneNeck,
  b:()=>`<p>五条线不够用时，在上面或下面加短线，数法不变。</p>${phs(ph('o','六根空弦','从 6 弦到 1 弦',[-7,-4,-1,2,4,7].map((y,i)=>({v:1,y:[y],lb:`${6-i} 弦`})),{staff:1,each:1,end:0,bw:64}),ph('h','上面的加线','A B C，1 弦 5、7、8 品',Sf([10,11,12],1).map(n=>({...n,lb:LY(n.y[0])})),{staff:1,each:1,end:0,bw:70,top:62}))}<p>先记住 6 弦 E 在很下面，1 弦 E 在最上面那个间，中间的音往两头数。</p>`,
